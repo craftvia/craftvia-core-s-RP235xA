@@ -1,0 +1,143 @@
+# External specification for RP235xA Rev0. Both MCU variants share the contact map.
+# The default MCU is RP2354A; RP2350A requires its external boot Flash group.
+schema_version: 1
+
+kind: core_definition
+
+status: draft
+
+core:
+  id: core-s-rp235xa
+  version: v1
+  pcb_revision: Rev0
+  part_number: RP2354A
+  package: QFN-60
+  configuration: RP2354A
+
+hardware_status:
+  design: frozen
+  verification: unverified
+
+profile_catalog_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-development-profiles-v1.yaml"
+
+interface_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-interface-v1.md"
+
+verification_plan_ref: "./verification-plan-v1-rev0.md"
+
+requirements:
+  platform_interface: core-s-v1
+  board_outline_mm: {width: 25.4, height: 25.4}
+  nominal_supply_v: 3.3
+  recovery_path: usb_bootsel
+
+contacts:
+  K-NW: {state: assigned, role: gnd, device_pin: GND}
+  K-NE: {state: assigned, role: gnd, device_pin: GND}
+  K-SW: {state: assigned, role: power_input}
+  N1: {state: assigned, role: reset, direction: input, device_pin: RUN, package_pin: 26, active_level: low, details_ref: "./specification-v1-rev0.md#power-clock-boot-and-usb"}
+  N2: {state: assigned, role: swdio, direction: bidirectional, device_pin: SWDIO, package_pin: 25}
+  N3: {state: assigned, role: swclk, direction: input, device_pin: SWCLK, package_pin: 24}
+  N4: {state: assigned, role: boot_request, direction: input, device_pin: QSPI_SS, package_pin: 60, active_level: low, shared_mcu_node: QSPI_SS, details_ref: "./specification-v1-rev0.md#power-clock-boot-and-usb"}
+  N5: {state: assigned, role: gpio, device_pin: GPIO24, package_pin: 36}
+  N6: {state: assigned, role: gpio, device_pin: GPIO25, package_pin: 37}
+  N7: {state: assigned, role: usb_dm, device_pin: USB_DM, package_pin: 51}
+  N8: {state: assigned, role: usb_dp, device_pin: USB_DP, package_pin: 52}
+  E1: {state: assigned, role: gpio, device_pin: GPIO29/ADC3, package_pin: 43}
+  E2: {state: assigned, role: gpio, device_pin: GPIO28/ADC2, package_pin: 42}
+  E3: {state: assigned, role: gpio, device_pin: GPIO27/ADC1, package_pin: 41}
+  E4: {state: assigned, role: gpio, device_pin: GPIO26/ADC0, package_pin: 40}
+  E5: {state: assigned, role: gpio, device_pin: GPIO19, package_pin: 31}
+  E6: {state: assigned, role: gpio, device_pin: GPIO18, package_pin: 29}
+  E7: {state: assigned, role: gpio, device_pin: GPIO17, package_pin: 28}
+  E8: {state: assigned, role: gpio, device_pin: GPIO16, package_pin: 27}
+  S1: {state: assigned, role: gpio, device_pin: GPIO6, package_pin: 9}
+  S2: {state: assigned, role: gpio, device_pin: GPIO7, package_pin: 10}
+  S3: {state: assigned, role: gpio, device_pin: GPIO15, package_pin: 19}
+  S4: {state: assigned, role: gpio, device_pin: GPIO14, package_pin: 18}
+  S5: {state: assigned, role: gpio, device_pin: GPIO13, package_pin: 17}
+  S6: {state: assigned, role: gpio, device_pin: GPIO12, package_pin: 16}
+  S7: {state: assigned, role: gpio, device_pin: GPIO11, package_pin: 15}
+  S8: {state: assigned, role: gpio, device_pin: GPIO10, package_pin: 14}
+  W1: {state: assigned, role: gpio, device_pin: GPIO8, package_pin: 12}
+  W2: {state: assigned, role: gpio, device_pin: GPIO9, package_pin: 13}
+  W3: {state: assigned, role: gpio, device_pin: GPIO5, package_pin: 8}
+  W4: {state: assigned, role: gpio, device_pin: GPIO4, package_pin: 7}
+  W5: {state: assigned, role: gpio, device_pin: GPIO2, package_pin: 4}
+  W6: {state: assigned, role: gpio, device_pin: GPIO0, package_pin: 2}
+  W7: {state: assigned, role: gpio, device_pin: GPIO3, package_pin: 5}
+  W8: {state: assigned, role: gpio, device_pin: GPIO1, package_pin: 3}
+  aux.gpio.1: {state: assigned, role: gpio, device_pin: GPIO20, package_pin: 32}
+  aux.gpio.2: {state: assigned, role: gpio, device_pin: GPIO21, package_pin: 33}
+  aux.gpio.3: {state: assigned, role: gpio, device_pin: GPIO22, package_pin: 34}
+  aux.gpio.4: {state: assigned, role: gpio, device_pin: GPIO23, package_pin: 35}
+
+auxiliary_ports:
+  gpio:
+    name: Auxiliary GPIO Port
+    access: through_hole_header
+    pitch_mm: 2.54
+
+unexposed_pins:
+  "21": {device_pin: XIN, state: internal, circuit_ref: main_crystal}
+  "22": {device_pin: XOUT, state: internal, circuit_ref: main_crystal}
+  "55": {device_pin: QSPI_SD3, state: internal, circuit_ref: boot_flash}
+  "56": {device_pin: QSPI_SCLK, state: internal, circuit_ref: boot_flash}
+  "57": {device_pin: QSPI_SD0, state: internal, circuit_ref: boot_flash}
+  "58": {device_pin: QSPI_SD2, state: internal, circuit_ref: boot_flash}
+  "59": {device_pin: QSPI_SD1, state: internal, circuit_ref: boot_flash}
+
+configurations:
+  RP2354A: {part_number: RP2354A}
+  RP2350A: {part_number: RP2350A}
+
+boot_storage:
+  RP2354A: {location: in_package, capacity_bytes: 2097152}
+  RP2350A: {location: external, circuit_ref: boot_flash, capacity_bytes: 16777216}
+
+circuits:
+  main_crystal:
+    kind: crystal
+    part_number: ABM8-272-T3
+    frequency_hz: 12000000
+    characteristics_candidates: {load_capacitance_pf: 10, esr_max_ohm: 50}
+    mcu_connections:
+      oscillator_in: {device_pin: XIN, package_pin: 21}
+      oscillator_out: {device_pin: XOUT, package_pin: 22}
+    assembly:
+      default: {requirement: required, default_population: fit}
+  boot_flash:
+    kind: qspi_nor_flash
+    part_number: W25Q128JVSIQ
+    connection_configuration: RP2350A
+    mcu_connections:
+      cs_n: {device_pin: QSPI_SS, package_pin: 60}
+      clk: {device_pin: QSPI_SCLK, package_pin: 56}
+      io0: {device_pin: QSPI_SD0, package_pin: 57}
+      io1: {device_pin: QSPI_SD1, package_pin: 59}
+      io2: {device_pin: QSPI_SD2, package_pin: 58}
+      io3: {device_pin: QSPI_SD3, package_pin: 55}
+    assembly:
+      RP2350A: {requirement: required, default_population: fit}
+      RP2354A: {requirement: prohibited, default_population: dnp}
+
+development:
+  ports:
+    north:
+      profiles:
+        CVDBG-SWD:
+          operations:
+            program: {verification: unverified}
+            recovery: {verification: unverified}
+        CVDBG-USB:
+          operations:
+            firmware_download: {verification: unverified}
+            recovery: {verification: unverified}
+            application_usb: {verification: unverified}
+    service:
+      implemented_access: {kind: legacy_test_pads, signals: [vtref, gnd, swdio, swclk, reset]}
+      candidate: {profile: CVSERVICE-SWD-6, pin_6: nc, status: candidate}
+  boot_control: {contact: N4, active_level: low, idle_host_drive: high_z, sequence_ref: "./specification-v1-rev0.md#power-clock-boot-and-usb"}
+
+firmware:
+  build_environments:
+    reference: {status: candidate, sdk: "Pico SDK", build_system: cmake, pending: [configuration_specific_board_definition, configuration_specific_linker_settings]}
