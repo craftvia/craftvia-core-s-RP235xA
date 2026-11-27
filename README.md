@@ -38,7 +38,7 @@ CraftVia Core-S RP235xA is a dual-variant Core-S v1 implementation for the Raspb
 - GPIO: 26 on the Core-S interface plus four product-specific signals on J8
 - CAD source: EasyEDA
 
-The common mechanical and electrical requirements are maintained in the [CraftVia common documentation](https://github.com/craftvia/craftvia-docs). The [Core definition YAML](docs/core-s-rp235xa-v1-rev0.yaml) records the Rev0 external specification for both MCU configurations. See the [released specification](docs/specification-v1-rev0.md) and [verification plan](docs/verification-plan-v1-rev0.md) for release details and acceptance tests.
+The common mechanical and electrical requirements are maintained in the [CraftVia common documentation](https://github.com/craftvia/craftvia-docs). The [Core definition YAML](core-s-rp235xa-v1-rev0.yaml) records the Rev0 external specification for both MCU configurations. See the [released specification](docs/specification-v1-rev0.md) and [verification plan](docs/verification-plan-v1-rev0.md) for release details and acceptance tests.
 
 ## Repository layout
 
@@ -46,6 +46,7 @@ The common mechanical and electrical requirements are maintained in the [CraftVi
 source/          Authoritative editable EasyEDA sources
 fabrication/     Canonical Gerber package
 assembly/        BOM, unfiltered CPL, and assembly reference
+core-s-rp235xa-v1-rev0.yaml  Canonical Core definition YAML
 docs/            Schematic, images, specification, and verification plan
 product.json     Machine-readable public product metadata
 RELEASE_NOTES.md Detailed frozen-release record

@@ -22,7 +22,7 @@ profile_catalog_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c
 
 interface_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-interface-v1.md"
 
-verification_plan_ref: "./verification-plan-v1-rev0.md"
+verification_plan_ref: "./docs/verification-plan-v1-rev0.md"
 
 requirements:
   platform_interface: core-s-v1
@@ -34,10 +34,10 @@ contacts:
   K-NW: {state: assigned, role: gnd, device_pin: GND}
   K-NE: {state: assigned, role: gnd, device_pin: GND}
   K-SW: {state: assigned, role: power_input}
-  N1: {state: assigned, role: reset, direction: input, device_pin: RUN, package_pin: 26, active_level: low, details_ref: "./specification-v1-rev0.md#power-clock-boot-and-usb"}
+  N1: {state: assigned, role: reset, direction: input, device_pin: RUN, package_pin: 26, active_level: low, details_ref: "./docs/specification-v1-rev0.md#power-clock-boot-and-usb"}
   N2: {state: assigned, role: swdio, direction: bidirectional, device_pin: SWDIO, package_pin: 25}
   N3: {state: assigned, role: swclk, direction: input, device_pin: SWCLK, package_pin: 24}
-  N4: {state: assigned, role: boot_request, direction: input, device_pin: QSPI_SS, package_pin: 60, active_level: low, shared_mcu_node: QSPI_SS, details_ref: "./specification-v1-rev0.md#power-clock-boot-and-usb"}
+  N4: {state: assigned, role: boot_request, direction: input, device_pin: QSPI_SS, package_pin: 60, active_level: low, shared_mcu_node: QSPI_SS, details_ref: "./docs/specification-v1-rev0.md#power-clock-boot-and-usb"}
   N5: {state: assigned, role: gpio, device_pin: GPIO24, package_pin: 36}
   N6: {state: assigned, role: gpio, device_pin: GPIO25, package_pin: 37}
   N7: {state: assigned, role: usb_dm, device_pin: USB_DM, package_pin: 51}
@@ -136,7 +136,7 @@ development:
     service:
       implemented_access: {kind: legacy_test_pads, signals: [vtref, gnd, swdio, swclk, reset]}
       candidate: {profile: CVSERVICE-SWD-6, pin_6: nc, status: candidate}
-  boot_control: {contact: N4, active_level: low, idle_host_drive: high_z, sequence_ref: "./specification-v1-rev0.md#power-clock-boot-and-usb"}
+  boot_control: {contact: N4, active_level: low, idle_host_drive: high_z, sequence_ref: "./docs/specification-v1-rev0.md#power-clock-boot-and-usb"}
 
 firmware:
   build_environments:

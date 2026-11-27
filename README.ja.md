@@ -38,7 +38,7 @@ CraftVia Core-S RP235xAは、Raspberry Pi RP2354AまたはRP2350Aを搭載でき
 - GPIO: Core-S共通端子へ26本、製品固有J8へ4本
 - CAD: EasyEDA
 
-共通の機械・電気要件は[CraftVia共通ドキュメント](https://github.com/craftvia/craftvia-docs)で定めます。Rev0の両MCU構成の外部仕様は[Core定義YAML（英語）](docs/core-s-rp235xa-v1-rev0.yaml)に記載します。公開時の詳細と受入試験は、[公開済み仕様書](docs/specification-v1-rev0.ja.md)と[検証計画](docs/verification-plan-v1-rev0.ja.md)を参照してください。
+共通の機械・電気要件は[CraftVia共通ドキュメント](https://github.com/craftvia/craftvia-docs)で定めます。Rev0の両MCU構成の外部仕様は[Core定義YAML（英語）](core-s-rp235xa-v1-rev0.yaml)に記載します。公開時の詳細と受入試験は、[公開済み仕様書](docs/specification-v1-rev0.ja.md)と[検証計画](docs/verification-plan-v1-rev0.ja.md)を参照してください。
 
 ## 製造上の重要事項
 
