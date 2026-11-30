@@ -7,9 +7,9 @@
 
 [English](README.md) · [CraftVia](https://craftvia.org/ja/) · [Rev0リリースノート（英語正本）](RELEASE_NOTES.md)
 
-![CraftVia Core-S RP235xA v1 Rev0 CADレンダリング](docs/images/3D_PCB1_2026-11-04.png)
+![CraftVia Core-S RP235xA v1 Rev0 CADレンダリング](docs/images/3D_PCB1_2026-11-04.webp)
 
-*Rev0 CADレンダリング — [表面](docs/images/2D_PCB1_front_2026-11-04.png) · [裏面](docs/images/2D_PCB1_back_2026-11-04.png)。画像は説明用であり、凍結済みEasyEDAソースとGerberを正とします。*
+*Rev0 CADレンダリング — [表面](docs/images/2D_PCB1_front_2026-11-04.webp) · [裏面](docs/images/2D_PCB1_back_2026-11-04.webp)。画像は説明用であり、凍結済みEasyEDAソースとGerberを正とします。*
 
 CraftVia Core-S RP235xAは、Raspberry Pi RP2354AまたはRP2350Aを搭載できるCore-S v1実装です。標準構成は内部2 MB Flashを持つRP2354A、代替構成は外付け16 MB QSPI Flashを使用するRP2350Aです。
 
